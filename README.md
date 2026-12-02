@@ -5,7 +5,7 @@
 <!-- SYNC-STATS:START -->
 <!-- 本块由 sync-avatars 工作流自动更新，请勿手改 -->
 - 素材总数：5200（头像 269 / 头像框 1217 / 技能图标 812 / 功能图标 34 / 道具图标 958 / 装备图标 650 / 套装图标 17 / 赛季框 150 / 卡池横幅 345 / 羁绊小图 270 / 背景图鉴 244 / Spine立绘 232 / 爱情通讯 2）
-- 最近扫描：2026-11-29T00:23:50+08:00（北京时间）
+- 最近扫描：2026-12-02T23:57:27+08:00（北京时间）
 - 清单：`https://cdn.jsdelivr.net/gh/lemon-o/Ark-Recode-material@main/index.json`
 <!-- SYNC-STATS:END -->
 
@@ -18,8 +18,6 @@
 
 | 卡池横幅 | 招募类型 | 专属羁绊 | 开放时间 |
 | :---: | :---: | :---: | :---: |
-| [![Banner](https://cdn.jsdelivr.net/gh/lemon-o/Ark-Recode-material@main/banners/BN_Summon_H180.png)](https://cdn.jsdelivr.net/gh/lemon-o/Ark-Recode-material@main/banners/BN_Summon_H180.png) | **限定招募** | <img src="https://cdn.jsdelivr.net/gh/lemon-o/Ark-Recode-material@main/bonds/A0356.png" width="28" height="28" align="center" /> 「跃动的烈情」 | 2026/11/18 08:00 - 2026/12/02 08:00<br><sub>(持续 2周)</sub> |
-| [![Banner](https://cdn.jsdelivr.net/gh/lemon-o/Ark-Recode-material@main/banners/BN_Summon_H016.png)](https://cdn.jsdelivr.net/gh/lemon-o/Ark-Recode-material@main/banners/BN_Summon_H016.png) | **常规招募** | <img src="https://cdn.jsdelivr.net/gh/lemon-o/Ark-Recode-material@main/bonds/A0012.png" width="28" height="28" align="center" /> 「拘束与放荡」 | 2026/11/18 08:00 - 2026/12/02 08:00<br><sub>(持续 2周)</sub> |
 | [![Banner](https://cdn.jsdelivr.net/gh/lemon-o/Ark-Recode-material@main/banners/BN_Summon_H199.png)](https://cdn.jsdelivr.net/gh/lemon-o/Ark-Recode-material@main/banners/BN_Summon_H199.png) | **限定招募 (首发)** | <img src="https://cdn.jsdelivr.net/gh/lemon-o/Ark-Recode-material@main/bonds/A0455.png" width="28" height="28" align="center" /> 「孤独的再遇」 | 2026/11/25 17:00 - 2026/12/09 14:00<br><sub>(持续 2周)</sub> |
 | [![Banner](https://cdn.jsdelivr.net/gh/lemon-o/Ark-Recode-material@main/banners/BN_Summon_MultiSummonMystic.png)](https://cdn.jsdelivr.net/gh/lemon-o/Ark-Recode-material@main/banners/BN_Summon_MultiSummonMystic.png) | **神秘招募 (自选)** | — (自选1名团员) | 2026/11/25 17:00 - 2026/12/16 14:00<br><sub>(持续 3周)</sub> |
 <!-- CURRENT-POOLS:END -->

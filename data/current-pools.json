@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-25T18:32:50+08:00",
+  "updated_at": "2026-12-02T23:57:22+08:00",
   "announcement_id": "3747",
   "activity_name": "漂泊者之歌",
   "update_type": "常规停机维护",
@@ -12,72 +12,6 @@
     "end_timestamp": 1795597200.0
   },
   "active_pools": [
-    {
-      "pool_id": "ActivitySummonH180",
-      "type": "限定招募",
-      "category": "pickup",
-      "is_debut": false,
-      "is_limited": true,
-      "pity_cap": 120,
-      "hero": {
-        "id": "H180",
-        "name_chs": "烈酒赤兔芭索萝",
-        "name_cht": "烈酒赤兔芭索蘿",
-        "name_eng": "Crimson Hare Bartholo",
-        "star": 5,
-        "element": "Fire",
-        "job": "Warrior",
-        "avatar_url": "https://cdn.jsdelivr.net/gh/lemon-o/Ark-Recode-material@main/avatars/H180.png"
-      },
-      "exclusive_bond": {
-        "id": "A0356",
-        "name_chs": "跃动的烈情",
-        "name_cht": "躍動的烈情",
-        "icon_url": "https://cdn.jsdelivr.net/gh/lemon-o/Ark-Recode-material@main/bonds/A0356.png"
-      },
-      "banner": {
-        "file": "BN_Summon_H180.png",
-        "url": "https://cdn.jsdelivr.net/gh/lemon-o/Ark-Recode-material@main/banners/BN_Summon_H180.png"
-      },
-      "start_time": "2026-11-18T08:00:00+08:00",
-      "end_time": "2026-12-02T08:00:00+08:00",
-      "duration": "2周",
-      "duration_days": 14,
-      "display_time": "2026/11/18 08:00 - 2026/12/02 08:00"
-    },
-    {
-      "pool_id": "ActivitySummonH016",
-      "type": "常规招募",
-      "category": "pickup",
-      "is_debut": false,
-      "is_limited": false,
-      "pity_cap": 120,
-      "hero": {
-        "id": "H016",
-        "name_chs": "埃帕蒂",
-        "name_cht": "埃帕蒂",
-        "name_eng": "Apathy",
-        "star": 5,
-        "element": "Earth",
-        "job": "Vanguard",
-        "avatar_url": "https://cdn.jsdelivr.net/gh/lemon-o/Ark-Recode-material@main/avatars/H016.png"
-      },
-      "exclusive_bond": {
-        "id": "A0012",
-        "name_chs": "拘束与放荡",
-        "name_cht": "拘束與放蕩",
-        "icon_url": "https://cdn.jsdelivr.net/gh/lemon-o/Ark-Recode-material@main/bonds/A0012.png"
-      },
-      "banner": {
-        "file": "BN_Summon_H016.png",
-        "url": "https://cdn.jsdelivr.net/gh/lemon-o/Ark-Recode-material@main/banners/BN_Summon_H016.png"
-      },
-      "start_time": "2026-11-18T08:00:00+08:00",
-      "end_time": "2026-12-02T08:00:00+08:00",
-      "duration": "2周",
-      "duration_days": 14,
-      "display_time": "2026/11/18 08:00 - 2026/12/02 08:00"
-    },
     {
       "pool_id": "ActivitySummonH199",
       "type": "限定招募 (首发)",
