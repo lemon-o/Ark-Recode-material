@@ -174,6 +174,9 @@ function parseMaintenanceSchedule(text) {
     const h = parseInt(matchSingle[4], 10);
     const m = parseInt(matchSingle[5], 10);
 
+    const endUtc = Date.UTC(year, month, day, h - 8, m, 0);
+    const nightUtc = Date.UTC(year, month, day, 23 - 8, 55, 0);
+    const isHotReload = /不(?:會|要)?關閉伺服器|不停[機机]/.test(text);
     const startUtc = endUtc;
     const mid2hUtc = endUtc;
     const formatDt = (ts) => {

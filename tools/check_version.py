@@ -86,34 +86,59 @@ def _read_config() -> dict[str, str]:
 
 
 def parse_maintenance_time(text: str, default_year: int) -> dict[str, str | float] | None:
+    content = text or ""
     match = re.search(
         r"(?:(\d{4})[年/.-])?(\d{1,2})[月/.-](\d{1,2})[日号]?(?:\s*\([^\)]*\))?\s*"
         r"(\d{1,2}):(\d{2})\s*[-~至到]\s*(\d{1,2}):(\d{2})(?:\s*\(?UTC\+?8\)?)?",
-        text or "",
+        content,
         re.IGNORECASE,
     )
-    if not match:
-        return None
-    year = int(match.group(1)) if match.group(1) else default_year
-    month = int(match.group(2))
-    day = int(match.group(3))
-    start_h, start_m = int(match.group(4)), int(match.group(5))
-    end_h, end_m = int(match.group(6)), int(match.group(7))
+    if match:
+        year = int(match.group(1)) if match.group(1) else default_year
+        month = int(match.group(2))
+        day = int(match.group(3))
+        start_h, start_m = int(match.group(4)), int(match.group(5))
+        end_h, end_m = int(match.group(6)), int(match.group(7))
+        try:
+            start_dt = datetime(year, month, day, start_h, start_m, tzinfo=GAME_TZ)
+            end_dt = datetime(year, month, day, end_h, end_m, tzinfo=GAME_TZ)
+            if end_dt <= start_dt:
+                end_dt += timedelta(days=1)
+            return {
+                "start": start_dt.isoformat(),
+                "end": end_dt.isoformat(),
+                "startTimestamp": start_dt.timestamp(),
+                "endTimestamp": end_dt.timestamp(),
+                "raw": match.group(0).strip(),
+            }
+        except Exception:
+            return None
 
-    try:
-        start_dt = datetime(year, month, day, start_h, start_m, tzinfo=GAME_TZ)
-        end_dt = datetime(year, month, day, end_h, end_m, tzinfo=GAME_TZ)
-        if end_dt <= start_dt:
-            end_dt += timedelta(days=1)
-        return {
-            "start": start_dt.isoformat(),
-            "end": end_dt.isoformat(),
-            "startTimestamp": start_dt.timestamp(),
-            "endTimestamp": end_dt.timestamp(),
-            "raw": match.group(0).strip(),
-        }
-    except Exception:
-        return None
+    # 兼容单点更新，如 預計將於12/02 08:00 (UTC+8)進行活動更新
+    single_match = re.search(
+        r"(?:(\d{4})[年/.-])?(\d{1,2})[月/.-](\d{1,2})[日号]?(?:\s*\([^\)]*\))?\s*"
+        r"(\d{1,2}):(\d{2})(?:\s*\(?UTC\+?8\)?)?",
+        content,
+        re.IGNORECASE,
+    )
+    if single_match:
+        year = int(single_match.group(1)) if single_match.group(1) else default_year
+        month = int(single_match.group(2))
+        day = int(single_match.group(3))
+        hour, minute = int(single_match.group(4)), int(single_match.group(5))
+        try:
+            dt = datetime(year, month, day, hour, minute, tzinfo=GAME_TZ)
+            return {
+                "start": dt.isoformat(),
+                "end": dt.isoformat(),
+                "startTimestamp": dt.timestamp(),
+                "endTimestamp": dt.timestamp(),
+                "raw": single_match.group(0).strip(),
+            }
+        except Exception:
+            return None
+
+    return None
 
 
 def _iter_announcements(client: httpx.Client, url: str):
