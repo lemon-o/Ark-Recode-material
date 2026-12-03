@@ -4,16 +4,20 @@
   "etag": "\"5bb03cfaa64f4984fc66942a3e3e046d-4\"",
   "last_modified": "Thu, 26 Nov 2026 09:13:29 GMT",
   "size": 27927611,
-  "notice_source": "erolabs",
-  "last_notice_id": 3747,
-  "last_discord_msg_id": 3747,
-  "last_notice_title": "11/25 維護公告，限定活動「漂泊者之歌」啟動！",
-  "maintenance_window": "11/25 14:00 - 17:00 (UTC+8)",
-  "maintenance_end": "2026-11-25T17:00:00+08:00",
+  "notice_source": "discord_api",
+  "last_notice_id": "1577258964834459720",
+  "last_discord_msg_id": "1577258964834459720",
+  "last_notice_title": "限定: 重裝助手翠絲特/赫蘿薇克",
+  "maintenance_window": "將於12/02 08:00 (UTC+8)",
+  "maintenance_end": "2026-12-02T09:00:00+08:00",
   "pickup_heroes": [
     {
-      "id": "H199",
-      "name": "漂泊者埃帕蒂"
+      "id": "H179",
+      "name": "重裝助手翠絲特"
+    },
+    {
+      "id": "H136",
+      "name": "赫蘿薇克"
     }
   ],
   "mystic_heroes": [],

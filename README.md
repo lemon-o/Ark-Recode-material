@@ -13,13 +13,15 @@
 
 <!-- CURRENT-POOLS:START -->
 <!-- 本看板联动官方维护公告与卡池配置自动生成，请勿手动修改 -->
-> **当前招募活动窗口**：`11/25 14:00 - 17:00 (UTC+8)` | **更新类型**：常规停机维护
+> **当前招募活动窗口**：`將於12/02 08:00 (UTC+8)` | **更新类型**：不停机/不关机活动更新
 > **实时接口**：[`data/current-pools.json`](https://cdn.jsdelivr.net/gh/lemon-o/Ark-Recode-material@main/data/current-pools.json)
 
 | 卡池横幅 | 招募类型 | 专属羁绊 | 开放时间 |
 | :---: | :---: | :---: | :---: |
 | [![Banner](https://cdn.jsdelivr.net/gh/lemon-o/Ark-Recode-material@main/banners/BN_Summon_H199.png)](https://cdn.jsdelivr.net/gh/lemon-o/Ark-Recode-material@main/banners/BN_Summon_H199.png) | **限定招募 (首发)** | <img src="https://cdn.jsdelivr.net/gh/lemon-o/Ark-Recode-material@main/bonds/A0455.png" width="28" height="28" align="center" /> 「孤独的再遇」 | 2026/11/25 17:00 - 2026/12/09 14:00<br><sub>(持续 2周)</sub> |
 | [![Banner](https://cdn.jsdelivr.net/gh/lemon-o/Ark-Recode-material@main/banners/BN_Summon_MultiSummonMystic.png)](https://cdn.jsdelivr.net/gh/lemon-o/Ark-Recode-material@main/banners/BN_Summon_MultiSummonMystic.png) | **神秘招募 (自选)** | — (自选1名团员) | 2026/11/25 17:00 - 2026/12/16 14:00<br><sub>(持续 3周)</sub> |
+| [![Banner](https://cdn.jsdelivr.net/gh/lemon-o/Ark-Recode-material@main/banners/BN_Summon_H179.png)](https://cdn.jsdelivr.net/gh/lemon-o/Ark-Recode-material@main/banners/BN_Summon_H179.png) | **限定招募** | <img src="https://cdn.jsdelivr.net/gh/lemon-o/Ark-Recode-material@main/bonds/A0353.png" width="28" height="28" align="center" /> 「隐秘的开发」 | 2026/12/02 09:00 - 2026/12/16 14:00<br><sub>(持续 2周)</sub> |
+| [![Banner](https://cdn.jsdelivr.net/gh/lemon-o/Ark-Recode-material@main/banners/BN_Summon_H136.png)](https://cdn.jsdelivr.net/gh/lemon-o/Ark-Recode-material@main/banners/BN_Summon_H136.png) | **常规招募** | <img src="https://cdn.jsdelivr.net/gh/lemon-o/Ark-Recode-material@main/bonds/A0222.png" width="28" height="28" align="center" /> 「暗巷的交锋」 | 2026/12/02 09:00 - 2026/12/16 14:00<br><sub>(持续 2周)</sub> |
 <!-- CURRENT-POOLS:END -->
 
 ## 实现原理

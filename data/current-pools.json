@@ -1,15 +1,15 @@
 {
-  "updated_at": "2026-12-02T23:57:22+08:00",
-  "announcement_id": "3747",
-  "activity_name": "漂泊者之歌",
-  "update_type": "常规停机维护",
-  "is_hot_reload": false,
+  "updated_at": "2026-12-03T11:30:14+08:00",
+  "announcement_id": "1577258964834459720",
+  "activity_name": "",
+  "update_type": "不停机/不关机活动更新",
+  "is_hot_reload": true,
   "maintenance": {
-    "window": "11/25 14:00 - 17:00 (UTC+8)",
-    "start_time": "2026-11-25T14:00:00+08:00",
-    "end_time": "2026-11-25T17:00:00+08:00",
-    "start_timestamp": 1795586400.0,
-    "end_timestamp": 1795597200.0
+    "window": "將於12/02 08:00 (UTC+8)",
+    "start_time": "2026-12-02T08:00:00+08:00",
+    "end_time": "2026-12-02T09:00:00+08:00",
+    "start_timestamp": 1796169600.0,
+    "end_timestamp": 1796173200.0
   },
   "active_pools": [
     {
@@ -68,6 +68,72 @@
       "duration": "3周",
       "duration_days": 21,
       "display_time": "2026/11/25 17:00 - 2026/12/16 14:00"
+    },
+    {
+      "pool_id": "ActivitySummonH179",
+      "type": "限定招募",
+      "category": "pickup",
+      "is_debut": false,
+      "is_limited": true,
+      "pity_cap": 120,
+      "hero": {
+        "id": "H179",
+        "name_chs": "重装助手翠丝特",
+        "name_cht": "重裝助手翠絲特",
+        "name_eng": "Combat Mechanic Trist",
+        "star": 5,
+        "element": "Earth",
+        "job": "Defender",
+        "avatar_url": "https://cdn.jsdelivr.net/gh/lemon-o/Ark-Recode-material@main/avatars/H179.png"
+      },
+      "exclusive_bond": {
+        "id": "A0353",
+        "name_chs": "隐秘的开发",
+        "name_cht": "隱秘的開發",
+        "icon_url": "https://cdn.jsdelivr.net/gh/lemon-o/Ark-Recode-material@main/bonds/A0353.png"
+      },
+      "banner": {
+        "file": "BN_Summon_H179.png",
+        "url": "https://cdn.jsdelivr.net/gh/lemon-o/Ark-Recode-material@main/banners/BN_Summon_H179.png"
+      },
+      "start_time": "2026-12-02T09:00:00+08:00",
+      "end_time": "2026-12-16T14:00:00+08:00",
+      "duration": "2周",
+      "duration_days": 14,
+      "display_time": "2026/12/02 09:00 - 2026/12/16 14:00"
+    },
+    {
+      "pool_id": "ActivitySummonH136",
+      "type": "常规招募",
+      "category": "pickup",
+      "is_debut": false,
+      "is_limited": false,
+      "pity_cap": 120,
+      "hero": {
+        "id": "H136",
+        "name_chs": "赫萝薇克",
+        "name_cht": "赫蘿薇克",
+        "name_eng": "Heroic",
+        "star": 5,
+        "element": "Fire",
+        "job": "Caster",
+        "avatar_url": "https://cdn.jsdelivr.net/gh/lemon-o/Ark-Recode-material@main/avatars/H136.png"
+      },
+      "exclusive_bond": {
+        "id": "A0222",
+        "name_chs": "暗巷的交锋",
+        "name_cht": "暗巷的交鋒",
+        "icon_url": "https://cdn.jsdelivr.net/gh/lemon-o/Ark-Recode-material@main/bonds/A0222.png"
+      },
+      "banner": {
+        "file": "BN_Summon_H136.png",
+        "url": "https://cdn.jsdelivr.net/gh/lemon-o/Ark-Recode-material@main/banners/BN_Summon_H136.png"
+      },
+      "start_time": "2026-12-02T09:00:00+08:00",
+      "end_time": "2026-12-16T14:00:00+08:00",
+      "duration": "2周",
+      "duration_days": 14,
+      "display_time": "2026/12/02 09:00 - 2026/12/16 14:00"
     }
   ]
 }

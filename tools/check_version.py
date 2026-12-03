@@ -280,6 +280,19 @@ def export_downstream_announcement(notice: dict | None, source: str) -> None:
     if not notice:
         return
 
+    new_start_ts = float(notice.get("startTimestamp") or 0.0)
+    if ANNOUNCEMENT_FILE_PATH.is_file() and new_start_ts > 0:
+        try:
+            existing = json.loads(ANNOUNCEMENT_FILE_PATH.read_text(encoding="utf-8"))
+            existing_ts = float((existing.get("maintenance") or {}).get("start_timestamp") or 0.0)
+            if existing_ts > new_start_ts:
+                print(
+                    f"[公告防回退] 本地公告时间 ({existing_ts}) 晚于当前抓取 ({new_start_ts}, source={source})，保留现有最新公告"
+                )
+                return
+        except Exception:
+            pass
+
     content = notice.get("content") or ""
     is_hot_reload = bool(re.search(r"不(?:會|要)?關閉伺服器|不停[機机]", content))
     update_type = "不停机/不关机活动更新" if is_hot_reload else "常规停机维护"
