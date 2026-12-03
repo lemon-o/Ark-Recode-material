@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-03T11:30:14+08:00",
+  "updated_at": "2026-12-03T11:44:41+08:00",
   "announcement_id": "1577258964834459720",
   "activity_name": "",
   "update_type": "不停机/不关机活动更新",
@@ -43,7 +43,7 @@
       "end_time": "2026-12-09T14:00:00+08:00",
       "duration": "2周",
       "duration_days": 14,
-      "display_time": "2026/11/25 17:00 - 2026/12/09 14:00"
+      "display_time": "2026/11/25 - 2026/12/09"
     },
     {
       "pool_id": "MysticSummon_MultiSummonMystic",
@@ -67,7 +67,7 @@
       "end_time": "2026-12-16T14:00:00+08:00",
       "duration": "3周",
       "duration_days": 21,
-      "display_time": "2026/11/25 17:00 - 2026/12/16 14:00"
+      "display_time": "2026/11/25 - 2026/12/16"
     },
     {
       "pool_id": "ActivitySummonH179",
@@ -100,7 +100,7 @@
       "end_time": "2026-12-16T14:00:00+08:00",
       "duration": "2周",
       "duration_days": 14,
-      "display_time": "2026/12/02 09:00 - 2026/12/16 14:00"
+      "display_time": "2026/12/02 - 2026/12/16"
     },
     {
       "pool_id": "ActivitySummonH136",
@@ -133,7 +133,7 @@
       "end_time": "2026-12-16T14:00:00+08:00",
       "duration": "2周",
       "duration_days": 14,
-      "display_time": "2026/12/02 09:00 - 2026/12/16 14:00"
+      "display_time": "2026/12/02 - 2026/12/16"
     }
   ]
 }

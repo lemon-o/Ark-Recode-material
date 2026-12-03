@@ -109,7 +109,7 @@ def calculate_pool_timeline(
 
             start_iso = s_dt.isoformat()
             end_iso = e_dt.isoformat()
-            display_time = f"{s_dt.strftime('%Y/%m/%d %H:%M')} - {e_dt.strftime('%Y/%m/%d %H:%M')}"
+            display_time = f"{s_dt.strftime('%Y/%m/%d')} - {e_dt.strftime('%Y/%m/%d')}"
         except Exception:
             display_time = f"持续 {dur_str}"
     else:
