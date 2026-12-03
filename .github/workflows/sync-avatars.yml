@@ -59,6 +59,7 @@ jobs:
           DISCORD_USER_TOKEN: ${{ secrets.DISCORD_USER_TOKEN }}
           DISCORD_CHANNEL_ID: ${{ secrets.DISCORD_CHANNEL_ID }}
           DISCORD_ANNOUNCEMENT_TEXT: ${{ inputs.discord_text || github.event.client_payload.content || '' }}
+          DISCORD_MESSAGE_ID: ${{ github.event.client_payload.message_id || '' }}
           DISPATCH_SLOT_KEY: ${{ github.event.client_payload.slot_key || '' }}
         run: |
           FORCE_FLAG="${{ inputs.force && '--force' || '' }}"
@@ -136,6 +137,7 @@ jobs:
           DISCORD_USER_TOKEN: ${{ secrets.DISCORD_USER_TOKEN }}
           DISCORD_CHANNEL_ID: ${{ secrets.DISCORD_CHANNEL_ID }}
           DISCORD_ANNOUNCEMENT_TEXT: ${{ inputs.discord_text || github.event.client_payload.content || '' }}
+          DISCORD_MESSAGE_ID: ${{ github.event.client_payload.message_id || '' }}
           DISPATCH_SLOT_KEY: ${{ github.event.client_payload.slot_key || '' }}
         run: |
           python tools/check_version.py --save

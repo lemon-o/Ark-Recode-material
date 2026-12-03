@@ -294,9 +294,12 @@ def fetch_discord_notice(timeout: float = 10.0) -> dict[str, Any] | None:
     """
     raw_text = os.environ.get("DISCORD_ANNOUNCEMENT_TEXT", "").strip()
 
-    # 1. 环境变量直接注入
+    # 1. 环境变量直接注入（来自 Cloudflare Worker 的 client_payload 或手动入参）
     if raw_text:
         parsed = parse_announcement_text(raw_text)
+        msg_id = os.environ.get("DISCORD_MESSAGE_ID", "").strip()
+        if msg_id:
+            parsed["id"] = msg_id
         parsed["source"] = "discord_env"
         return parsed
 
