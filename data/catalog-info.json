@@ -1,23 +1,19 @@
 {
-  "catalog": "catalog_116635",
-  "url": "https://erdpu.gzxhcjz.com/GamePatch/WebGL/catalog_116635.json",
-  "etag": "\"5bb03cfaa64f4984fc66942a3e3e046d-4\"",
-  "last_modified": "Thu, 26 Nov 2026 09:13:29 GMT",
-  "size": 27927611,
-  "notice_source": "discord_api",
-  "last_notice_id": "1577258964834459720",
-  "last_discord_msg_id": "1577258964834459720",
-  "last_notice_title": "限定: 重裝助手翠絲特/赫蘿薇克",
-  "maintenance_window": "將於12/02 08:00 (UTC+8)",
-  "maintenance_end": "2026-12-02T09:00:00+08:00",
+  "catalog": "catalog_116850",
+  "url": "https://erdpu.gzxhcjz.com/GamePatch/WebGL/catalog_116850.json",
+  "etag": "\"9727fc4cb72bfcb264914ae3beabd718-4\"",
+  "last_modified": "Wed, 09 Dec 2026 06:50:31 GMT",
+  "size": 27998000,
+  "notice_source": "discord_env",
+  "last_notice_id": "1579783642677248010",
+  "last_discord_msg_id": "1579783642677248010",
+  "last_notice_title": "限定活動「偽裝正義的利刃」 · 限定: 執法者維爾莉特",
+  "maintenance_window": "12/09 14:00 - 17:00 (UTC+8)",
+  "maintenance_end": "2026-12-09T17:00:00+08:00",
   "pickup_heroes": [
     {
-      "id": "H179",
-      "name": "重裝助手翠絲特"
-    },
-    {
-      "id": "H136",
-      "name": "赫蘿薇克"
+      "id": "H198",
+      "name": "執法者維爾莉特"
     }
   ],
   "mystic_heroes": [],
@@ -25,7 +21,8 @@
   "dispatched_slots": [
     "1574711295427739772_maint_mid_2h",
     "1574711295427739772_end_time",
-    "1577258964834459720_night_fallback"
+    "1577258964834459720_night_fallback",
+    "1579783642677248010_maint_mid_2h"
   ],
-  "updated_at": "2026-12-02T15:57:22+00:00"
+  "updated_at": "2026-12-09T08:02:45+00:00"
 }
