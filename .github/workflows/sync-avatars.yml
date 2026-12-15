@@ -66,7 +66,7 @@ jobs:
           python tools/check_version.py $FORCE_FLAG
 
       - name: 即时同步维护公告与卡池看板 (轻量无素材提交)
-        if: ${{ !inputs.dry_run && steps.check.outputs.notice_updated == 'true' && steps.check.outputs.changed != 'true' && !inputs.force }}
+        if: ${{ !inputs.dry_run && steps.check.outputs.notice_updated == 'true' && !inputs.force && (steps.check.outputs.changed != 'true' || github.event.client_payload.slot == 'notice_sync' || inputs.slot == 'notice_sync') }}
         run: |
           python tools/build_current_pools.py --update-readme
           python tools/update_readme.py
@@ -82,13 +82,13 @@ jobs:
             python tools/purge_cdn.py --commit HEAD || true
           fi
 
-      - name: 安装完整提取依赖 (仅版本有变动或强制运行)
-        if: ${{ steps.check.outputs.changed == 'true' || inputs.force }}
+      - name: 安装完整提取依赖 (仅版本有变动或强制运行，且非仅同步公告模式)
+        if: ${{ (steps.check.outputs.changed == 'true' || inputs.force) && github.event.client_payload.slot != 'notice_sync' && inputs.slot != 'notice_sync' }}
         run: |
           python -m pip install UnityPy
 
       - name: 校验头像 ID 重映射表可读
-        if: ${{ steps.check.outputs.changed == 'true' || inputs.force }}
+        if: ${{ (steps.check.outputs.changed == 'true' || inputs.force) && github.event.client_payload.slot != 'notice_sync' && inputs.slot != 'notice_sync' }}
         run: |
           python - <<'PY'
           import ast, pathlib, sys
@@ -115,7 +115,7 @@ jobs:
           PY
 
       - name: 智能调度提取最新素材与元数据
-        if: ${{ steps.check.outputs.changed == 'true' || inputs.force }}
+        if: ${{ (steps.check.outputs.changed == 'true' || inputs.force) && github.event.client_payload.slot != 'notice_sync' && inputs.slot != 'notice_sync' }}
         env:
           DISPATCH_SLOT: ${{ github.event.client_payload.slot || inputs.slot || 'auto' }}
         run: |
@@ -131,7 +131,7 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: 生成清单并提交
-        if: ${{ !inputs.dry_run && (steps.check.outputs.changed == 'true' || inputs.force) }}
+        if: ${{ !inputs.dry_run && (steps.check.outputs.changed == 'true' || inputs.force) && github.event.client_payload.slot != 'notice_sync' && inputs.slot != 'notice_sync' }}
         env:
           DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
           DISCORD_USER_TOKEN: ${{ secrets.DISCORD_USER_TOKEN }}
