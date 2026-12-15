@@ -1,0 +1,57 @@
+{
+  "id": "1582337385713246262",
+  "title": "限定: 時界巡者Aoi/巴爾托絲 · 神秘: 諾雅爾",
+  "activity_name": "",
+  "source": "discord_env",
+  "is_hot_reload": true,
+  "update_type": "不停机/不关机活动更新",
+  "maintenance": {
+    "window": "將於12/16 08:00 (UTC+8)",
+    "start_time": "2026-12-16T08:00:00+08:00",
+    "end_time": "2026-12-16T09:00:00+08:00",
+    "start_timestamp": 1797379200.0,
+    "end_timestamp": 1797382800.0
+  },
+  "heroes": {
+    "pickup": [
+      {
+        "id": "H173",
+        "name": "時界巡者Aoi",
+        "name_chs": "时界巡者Aoi",
+        "name_cht": "時界巡者Aoi",
+        "name_eng": "Chrono Agent Aoi",
+        "star": 5,
+        "element": "Ice",
+        "job": "Warrior",
+        "avatar_url": "https://cdn.jsdelivr.net/gh/lemon-o/Ark-Recode-material@main/avatars/H173.png"
+      },
+      {
+        "id": "H135",
+        "name": "巴爾托絲",
+        "name_chs": "巴尔托丝",
+        "name_cht": "巴爾托絲",
+        "name_eng": "Bartoz",
+        "star": 5,
+        "element": "Earth",
+        "job": "Sniper",
+        "avatar_url": "https://cdn.jsdelivr.net/gh/lemon-o/Ark-Recode-material@main/avatars/H135.png"
+      }
+    ],
+    "mystic": [
+      {
+        "id": "H191",
+        "name": "諾雅爾",
+        "name_chs": "诺雅尔",
+        "name_cht": "諾雅爾",
+        "name_eng": "Noir",
+        "star": 5,
+        "element": "Dark",
+        "job": "Medic",
+        "avatar_url": "https://cdn.jsdelivr.net/gh/lemon-o/Ark-Recode-material@main/avatars/H191.png"
+      }
+    ],
+    "rerun": []
+  },
+  "content": "12/16 維護公告\n團長您好，收到來自星源研究所的通知\n\n《星隕計畫 Ark Re:Code》預計將於12/16 08:00 (UTC+8)進行活動更新，本次維護將不會關閉伺服器，請團長重新開啟遊戲即可體驗最新活動！\n\n預計更新項目如下\n\n新增項目\n【招募機率UP】限定團員「時界巡者Aoi」與羈絆「逆轉的撩撥」出現機率大幅提高！\n【招募機率UP】團員「巴爾托絲」與羈絆「突破的嘗試」出現機率大幅提高！\n【神秘招募】 團員「諾雅爾」出現機率大幅提高！\n【禮包】諾雅爾招募特別禮包\n【物資補充計畫】關卡掉落提升，詳細時間請參照活動公告！\n\n感謝一直以來的支持，一起用愛²拯救世界！",
+  "updated_at": "2026-12-15T11:51:24+00:00"
+}

@@ -1,15 +1,15 @@
 {
-  "updated_at": "2026-12-09T16:02:45+08:00",
-  "announcement_id": "1579783642677248010",
-  "activity_name": "偽裝正義的利刃",
-  "update_type": "常规停机维护",
-  "is_hot_reload": false,
+  "updated_at": "2026-12-15T19:51:24+08:00",
+  "announcement_id": "1582337385713246262",
+  "activity_name": "",
+  "update_type": "不停机/不关机活动更新",
+  "is_hot_reload": true,
   "maintenance": {
-    "window": "12/09 14:00 - 17:00 (UTC+8)",
-    "start_time": "2026-12-09T14:00:00+08:00",
-    "end_time": "2026-12-09T17:00:00+08:00",
-    "start_timestamp": 1796796000.0,
-    "end_timestamp": 1796806800.0
+    "window": "將於12/16 08:00 (UTC+8)",
+    "start_time": "2026-12-16T08:00:00+08:00",
+    "end_time": "2026-12-16T09:00:00+08:00",
+    "start_timestamp": 1797379200.0,
+    "end_timestamp": 1797382800.0
   },
   "active_pools": [
     {
@@ -134,6 +134,100 @@
       "duration": "2周",
       "duration_days": 14,
       "display_time": "2026/12/09 - 2026/12/23"
+    },
+    {
+      "pool_id": "ActivitySummonH173",
+      "type": "限定招募",
+      "category": "pickup",
+      "is_debut": false,
+      "is_limited": true,
+      "pity_cap": 120,
+      "hero": {
+        "id": "H173",
+        "name_chs": "时界巡者Aoi",
+        "name_cht": "時界巡者Aoi",
+        "name_eng": "Chrono Agent Aoi",
+        "star": 5,
+        "element": "Ice",
+        "job": "Warrior",
+        "avatar_url": "https://cdn.jsdelivr.net/gh/lemon-o/Ark-Recode-material@main/avatars/H173.png"
+      },
+      "exclusive_bond": {
+        "id": "A0335",
+        "name_chs": "逆转的撩拨",
+        "name_cht": "逆轉的撩撥",
+        "icon_url": "https://cdn.jsdelivr.net/gh/lemon-o/Ark-Recode-material@main/bonds/A0335.png"
+      },
+      "banner": {
+        "file": "BN_Summon_H173.png",
+        "url": "https://cdn.jsdelivr.net/gh/lemon-o/Ark-Recode-material@main/banners/BN_Summon_H173.png"
+      },
+      "start_time": "2026-12-16T09:00:00+08:00",
+      "end_time": "2026-12-30T14:00:00+08:00",
+      "duration": "2周",
+      "duration_days": 14,
+      "display_time": "2026/12/16 - 2026/12/30"
+    },
+    {
+      "pool_id": "ActivitySummonH135",
+      "type": "常规招募",
+      "category": "pickup",
+      "is_debut": false,
+      "is_limited": false,
+      "pity_cap": 120,
+      "hero": {
+        "id": "H135",
+        "name_chs": "巴尔托丝",
+        "name_cht": "巴爾托絲",
+        "name_eng": "Bartoz",
+        "star": 5,
+        "element": "Earth",
+        "job": "Sniper",
+        "avatar_url": "https://cdn.jsdelivr.net/gh/lemon-o/Ark-Recode-material@main/avatars/H135.png"
+      },
+      "exclusive_bond": {
+        "id": "A0219",
+        "name_chs": "突破的尝试",
+        "name_cht": "突破的嘗試",
+        "icon_url": "https://cdn.jsdelivr.net/gh/lemon-o/Ark-Recode-material@main/bonds/A0219.png"
+      },
+      "banner": {
+        "file": "BN_Summon_H135.png",
+        "url": "https://cdn.jsdelivr.net/gh/lemon-o/Ark-Recode-material@main/banners/BN_Summon_H135.png"
+      },
+      "start_time": "2026-12-16T09:00:00+08:00",
+      "end_time": "2026-12-30T14:00:00+08:00",
+      "duration": "2周",
+      "duration_days": 14,
+      "display_time": "2026/12/16 - 2026/12/30"
+    },
+    {
+      "pool_id": "MysticSummonH191",
+      "type": "神秘招募",
+      "category": "mystic",
+      "is_debut": false,
+      "is_limited": false,
+      "pity_cap": 200,
+      "hero": {
+        "id": "H191",
+        "name_chs": "诺雅尔",
+        "name_cht": "諾雅爾",
+        "name_eng": "Noir",
+        "star": 5,
+        "element": "Dark",
+        "job": "Medic",
+        "avatar_url": "https://cdn.jsdelivr.net/gh/lemon-o/Ark-Recode-material@main/avatars/H191.png"
+      },
+      "exclusive_bond": null,
+      "banner": {
+        "file": "BN_Summon_H191.png",
+        "url": "https://cdn.jsdelivr.net/gh/lemon-o/Ark-Recode-material@main/banners/BN_Summon_H191.png"
+      },
+      "start_time": "2026-12-16T09:00:00+08:00",
+      "end_time": "2027-01-06T14:00:00+08:00",
+      "duration": "3周",
+      "duration_days": 21,
+      "display_time": "2026/12/16 - 2027/01/06"
     }
   ]
 }
