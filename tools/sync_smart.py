@@ -304,13 +304,38 @@ def run_night_fallback_sync(dry_run: bool = False) -> int:
     return 0
 
 
+def run_notice_sync(dry_run: bool = False) -> int:
+    """公告轻量同步模式：当新公告发布且恰好伴随 Catalog 热更变动时，仅同步 data 元数据并刷新看板。"""
+    print("\n[*] 启动【公告轻量同步模式 (notice_sync)】...")
+    if dry_run:
+        print("[*] [Dry Run] 计划同步 data 元数据并刷新英雄/卡池看板/索引")
+        return 0
+
+    code = _run_cmd([
+        sys.executable,
+        "tools/fetch_assets.py",
+        "--target", ".",
+        "--only", "data",
+    ])
+    if code != 0:
+        return code
+
+    _run_cmd([sys.executable, "tools/build_heroes.py"])
+    _run_cmd([sys.executable, "tools/build_current_pools.py", "--update-readme"])
+    _run_cmd([sys.executable, "tools/build_index.py"])
+    _run_cmd([sys.executable, "tools/update_readme.py"])
+
+    print("[OK] 公告轻量同步与元数据刷新完成！")
+    return 0
+
+
 def resolve_slot(slot_arg: str) -> str:
     if slot_arg and slot_arg != "auto":
         return slot_arg
 
     # 从环境变量读取
     env_slot = os.environ.get("DISPATCH_SLOT", "").strip().lower()
-    if env_slot in ("end_time", "maint_mid_2h", "night_fallback"):
+    if env_slot in ("notice_sync", "end_time", "maint_mid_2h", "night_fallback"):
         return env_slot
 
     # 自动根据当前时刻推断：23:00 - 01:00 判定为夜间兜底，其余为维护开始后/结束时定向
@@ -324,9 +349,9 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Ark-Recode 素材抓取智能调度与定向精准提取")
     parser.add_argument(
         "--slot",
-        choices=["auto", "maint_mid_2h", "end_time", "night_fallback"],
+        choices=["auto", "notice_sync", "maint_mid_2h", "end_time", "night_fallback"],
         default="auto",
-        help="触发时段 (maint_mid_2h: 维护开始后2小时定向抓取; end_time: 维护结束开服核验; night_fallback: 夜间12点增量兜底; auto: 自动识别)",
+        help="触发时段 (notice_sync: 公告轻量同步; maint_mid_2h: 维护开始后2小时定向抓取; end_time: 维护结束开服核验; night_fallback: 夜间12点增量兜底; auto: 自动识别)",
     )
     parser.add_argument("--dry-run", action="store_true", help="演练模式，不写盘")
     args = parser.parse_args(argv)
@@ -334,7 +359,9 @@ def main(argv: list[str] | None = None) -> int:
     slot = resolve_slot(args.slot)
     print(f"[*] 智能调度生效时段: [{slot}] (请求槽位: {args.slot})")
 
-    if slot in ("end_time", "maint_mid_2h"):
+    if slot == "notice_sync":
+        return run_notice_sync(dry_run=args.dry_run)
+    elif slot in ("end_time", "maint_mid_2h"):
         announced_heroes = _load_announcement_heroes()
         return run_targeted_sync(announced_heroes, dry_run=args.dry_run)
     else:
