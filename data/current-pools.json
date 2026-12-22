@@ -1,15 +1,15 @@
 {
-  "updated_at": "2026-12-16T08:01:49+08:00",
-  "announcement_id": "1582337385713246262",
-  "activity_name": "",
-  "update_type": "不停机/不关机活动更新",
-  "is_hot_reload": true,
+  "updated_at": "2026-12-22T17:41:33+08:00",
+  "announcement_id": "1584867059198595154",
+  "activity_name": "聖誕夜夢遊奇境",
+  "update_type": "常规停机维护",
+  "is_hot_reload": false,
   "maintenance": {
-    "window": "將於12/16 08:00 (UTC+8)",
-    "start_time": "2026-12-16T08:00:00+08:00",
-    "end_time": "2026-12-16T09:00:00+08:00",
-    "start_timestamp": 1797379200.0,
-    "end_timestamp": 1797382800.0
+    "window": "12/23 14:00 - 18:00 (UTC+8)",
+    "start_time": "2026-12-23T14:00:00+08:00",
+    "end_time": "2026-12-23T18:00:00+08:00",
+    "start_timestamp": 1798005600.0,
+    "end_timestamp": 1798020000.0
   },
   "active_pools": [
     {
@@ -138,6 +138,63 @@
       "duration": "3周",
       "duration_days": 21,
       "display_time": "2026/12/16 - 2027/01/06"
+    },
+    {
+      "pool_id": "ActivitySummonH194",
+      "type": "限定招募",
+      "category": "pickup",
+      "is_debut": false,
+      "is_limited": true,
+      "pity_cap": 120,
+      "hero": {
+        "id": "H194",
+        "name_chs": "圣夜绮梦克拉菈",
+        "name_cht": "聖夜綺夢克拉菈",
+        "name_eng": "Everdream Clara",
+        "star": 5,
+        "element": "Fire",
+        "job": "Caster",
+        "avatar_url": "https://cdn.jsdelivr.net/gh/lemon-o/Ark-Recode-material@main/avatars/H194.png"
+      },
+      "exclusive_bond": {
+        "id": "A0440",
+        "name_chs": "圣夜的魔法",
+        "name_cht": "聖夜的魔法",
+        "icon_url": "https://cdn.jsdelivr.net/gh/lemon-o/Ark-Recode-material@main/bonds/A0440.png"
+      },
+      "banner": {
+        "file": "BN_Summon_H194.png",
+        "url": "https://cdn.jsdelivr.net/gh/lemon-o/Ark-Recode-material@main/banners/BN_Summon_H194.png"
+      },
+      "start_time": "2026-12-23T18:00:00+08:00",
+      "end_time": "2027-01-06T14:00:00+08:00",
+      "duration": "2周",
+      "duration_days": 14,
+      "display_time": "2026/12/23 - 2027/01/06"
+    },
+    {
+      "pool_id": "ComboSummon_MultiSummonLimit",
+      "name": "強化精選組合招募",
+      "type": "限定组合招募",
+      "category": "combo",
+      "is_debut": false,
+      "pity_cap": 120,
+      "hero": null,
+      "exclusive_bond": {
+        "id": "",
+        "name_chs": "自选3名团员",
+        "name_cht": "自選3名團員",
+        "icon_url": ""
+      },
+      "banner": {
+        "file": "BN_Summon_MultiSummonLimit.png",
+        "url": "https://cdn.jsdelivr.net/gh/lemon-o/Ark-Recode-material@main/banners/BN_Summon_MultiSummonLimit.png"
+      },
+      "start_time": "2026-12-23T18:00:00+08:00",
+      "end_time": "2027-01-20T14:00:00+08:00",
+      "duration": "4周",
+      "duration_days": 28,
+      "display_time": "2026/12/23 - 2027/01/20"
     }
   ]
 }
