@@ -5,34 +5,26 @@
   "last_modified": "Mon, 14 Dec 2026 07:03:53 GMT",
   "size": 27997992,
   "notice_source": "discord_env",
-  "last_notice_id": "1582337385713246262",
-  "last_discord_msg_id": "1582337385713246262",
-  "last_notice_title": "限定: 時界巡者Aoi/巴爾托絲 · 神秘: 諾雅爾",
-  "maintenance_window": "將於12/16 08:00 (UTC+8)",
-  "maintenance_end": "2026-12-16T09:00:00+08:00",
+  "last_notice_id": "1584867059198595154",
+  "last_discord_msg_id": "1584867059198595154",
+  "last_notice_title": "限定活動「聖誕夜夢遊奇境」 · 限定: 聖夜綺夢克拉菈",
+  "maintenance_window": "12/23 14:00 - 18:00 (UTC+8)",
+  "maintenance_end": "2026-12-23T18:00:00+08:00",
   "pickup_heroes": [
     {
-      "id": "H173",
-      "name": "時界巡者Aoi"
-    },
-    {
-      "id": "H135",
-      "name": "巴爾托絲"
+      "id": "H194",
+      "name": "聖夜綺夢克拉菈"
     }
   ],
-  "mystic_heroes": [
-    {
-      "id": "H191",
-      "name": "諾雅爾"
-    }
-  ],
+  "mystic_heroes": [],
   "rerun_heroes": [],
   "dispatched_slots": [
     "1574711295427739772_maint_mid_2h",
     "1574711295427739772_end_time",
     "1577258964834459720_night_fallback",
     "1579783642677248010_maint_mid_2h",
-    "1582337385713246262_end_time"
+    "1582337385713246262_end_time",
+    "1584867059198595154_maint_mid_2h"
   ],
-  "updated_at": "2026-12-16T00:01:49+00:00"
+  "updated_at": "2026-12-23T08:02:21+00:00"
 }

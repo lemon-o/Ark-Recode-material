@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-22T17:41:33+08:00",
+  "updated_at": "2026-12-23T16:02:21+08:00",
   "announcement_id": "1584867059198595154",
   "activity_name": "聖誕夜夢遊奇境",
   "update_type": "常规停机维护",
@@ -12,39 +12,6 @@
     "end_timestamp": 1798020000.0
   },
   "active_pools": [
-    {
-      "pool_id": "ActivitySummonH198",
-      "type": "限定招募",
-      "category": "pickup",
-      "is_debut": false,
-      "is_limited": true,
-      "pity_cap": 120,
-      "hero": {
-        "id": "H198",
-        "name_chs": "执法者维尔莉特",
-        "name_cht": "執法者維爾莉特",
-        "name_eng": "Lawbringer Veritte",
-        "star": 5,
-        "element": "Earth",
-        "job": "Defender",
-        "avatar_url": "https://cdn.jsdelivr.net/gh/lemon-o/Ark-Recode-material@main/avatars/H198.png"
-      },
-      "exclusive_bond": {
-        "id": "A0452",
-        "name_chs": "温和的拷问",
-        "name_cht": "溫和的拷問",
-        "icon_url": "https://cdn.jsdelivr.net/gh/lemon-o/Ark-Recode-material@main/bonds/A0452.png"
-      },
-      "banner": {
-        "file": "BN_Summon_H198.png",
-        "url": "https://cdn.jsdelivr.net/gh/lemon-o/Ark-Recode-material@main/banners/BN_Summon_H198.png"
-      },
-      "start_time": "2026-12-09T17:00:00+08:00",
-      "end_time": "2026-12-23T14:00:00+08:00",
-      "duration": "2周",
-      "duration_days": 14,
-      "display_time": "2026/12/09 - 2026/12/23"
-    },
     {
       "pool_id": "ActivitySummonH173",
       "type": "限定招募",
