@@ -672,6 +672,12 @@
    "icon_section": "items",
    "name": "T_Item_Name_305"
   },
+  "315": {
+   "desc": "T_Item_Description_305",
+   "icon": "CoinSummon",
+   "icon_section": "items",
+   "name": "T_Item_Name_305"
+  },
   "32": {
    "desc": "T_Item_Description_32",
    "icon": "CrystalStar",
@@ -12594,5 +12600,5 @@
    "name": "T_Item_Name_VIPPoint"
   }
  },
- "updated": "2026-12-23T16:02:13+08:00"
+ "updated": "2026-12-23T18:02:22+08:00"
 }

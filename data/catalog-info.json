@@ -1,9 +1,9 @@
 {
-  "catalog": "catalog_117009",
-  "url": "https://erdpu.gzxhcjz.com/GamePatch/WebGL/catalog_117009.json",
-  "etag": "\"0bb707c61eb1906dff785419585657f0-4\"",
-  "last_modified": "Mon, 14 Dec 2026 07:03:53 GMT",
-  "size": 27997992,
+  "catalog": "catalog_117147",
+  "url": "https://erdpu.gzxhcjz.com/GamePatch/WebGL/catalog_117147.json",
+  "etag": "\"4904edb379965dddd2db7424ebd2fdf4-4\"",
+  "last_modified": "Wed, 23 Dec 2026 08:25:47 GMT",
+  "size": 28083657,
   "notice_source": "discord_env",
   "last_notice_id": "1584867059198595154",
   "last_discord_msg_id": "1584867059198595154",
@@ -24,7 +24,8 @@
     "1577258964834459720_night_fallback",
     "1579783642677248010_maint_mid_2h",
     "1582337385713246262_end_time",
-    "1584867059198595154_maint_mid_2h"
+    "1584867059198595154_maint_mid_2h",
+    "1584867059198595154_end_time"
   ],
-  "updated_at": "2026-12-23T08:02:21+00:00"
+  "updated_at": "2026-12-23T10:02:29+00:00"
 }

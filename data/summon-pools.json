@@ -864,9 +864,13 @@
   "NormalSummon_1": {
    "type": "常规招募卡池"
   },
+  "PUSummonH005H180H601": {
+   "banner": "BN_Summon_MultiSummonPU",
+   "type": "未分类"
+  },
   "SummonNewbie": {
    "type": "新手招募卡池"
   }
  },
- "updated": "2026-12-23T16:02:13+08:00"
+ "updated": "2026-12-23T18:02:22+08:00"
 }
