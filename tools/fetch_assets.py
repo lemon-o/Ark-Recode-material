@@ -1368,6 +1368,7 @@ SUMMON_POOL_TYPES: tuple[tuple[str, str], ...] = (
     ("MysticSummon", "神秘招募卡池"),
     ("MultiSummonMystic", "神秘组合卡池"),
     ("MultiSummon", "限定组合卡池"),
+    ("PUSummon", "精选组合卡池"),
     ("NormalSummon", "常规招募卡池"),
     ("GalaxySummon", "银河招募卡池"),
     ("FriendSummon", "友情招募卡池"),

@@ -226,14 +226,84 @@ def resolve_pool_type(
 def parse_combo_pools(
     content: str,
     base_start_time: str,
+    heroes_meta: dict[str, Any] | None = None,
+    pools_meta: dict[str, Any] | None = None,
 ) -> list[dict[str, Any]]:
-    """从公告正文中解析限定组合招募与自选神秘招募等特殊活动卡池。"""
+    """从公告正文中解析限定组合招募、强化精选组合招募与自选神秘招募等特殊活动卡池。"""
     special_pools: list[dict[str, Any]] = []
     lines = content.splitlines()
+    heroes_meta = heroes_meta or {}
+    pools_meta = pools_meta or {}
 
     for line in lines:
-        # 1. 限定组合招募
-        if re.search(r"組合招募|组合招募", line):
+        # 1. 强化精选组合招募（PU 组合池，如 PUSummonH005H180H601）
+        if re.search(r"(?:強化精選|强化精选|精選|精选).*?(?:組合招募|组合招募)", line):
+            m_name = re.search(
+                r"【(?:招募機率UP|招募概率UP)】\s*([^\n，,]*?(?:組合招募|组合招募)[^\n，,]*)",
+                line,
+            )
+            raw_name = m_name.group(1).strip() if m_name else "强化精选组合招募"
+            clean_name = re.sub(r"(?:開放|开启|開啟)$", "", raw_name).strip()
+
+            timeline = calculate_pool_timeline(
+                category="combo",
+                target_name=clean_name,
+                content=line,
+                start_time_iso=base_start_time,
+            )
+
+            # 从 summon-pools.json 中查找最新的 PUSummon* 档位
+            pu_pool_id = "ComboSummon_MultiSummonPU"
+            banner_file = "BN_Summon_MultiSummonPU.png"
+            pu_candidates = [k for k in pools_meta if k.startswith("PUSummon")]
+            if pu_candidates:
+                pu_pool_id = pu_candidates[-1]
+                pu_banner = pools_meta[pu_pool_id].get("banner", "")
+                if pu_banner:
+                    banner_file = pu_banner if pu_banner.endswith(".png") else f"{pu_banner}.png"
+
+            banner_path = ROOT / "banners" / banner_file
+            banner_url = f"{CDN_BASE}/banners/{banner_file}" if banner_path.is_file() else ""
+
+            # 从 PUSummon* ID 提取精选团员名
+            pu_hero_ids = re.findall(r"H\d{3}", pu_pool_id)
+            pu_names_chs = [
+                (heroes_meta.get(hid) or {}).get("name_chs") or hid for hid in pu_hero_ids
+            ]
+            pu_names_cht = [
+                (heroes_meta.get(hid) or {}).get("name_cht") or hid for hid in pu_hero_ids
+            ]
+            desc_chs = f"精选：{' / '.join(pu_names_chs)}" if pu_names_chs else "精选3名团员"
+            desc_cht = f"精選：{' / '.join(pu_names_cht)}" if pu_names_cht else "精選3名團員"
+
+            entry = {
+                "pool_id": pu_pool_id,
+                "name": clean_name,
+                "type": "强化精选组合招募",
+                "category": "combo_pu",
+                "is_debut": False,
+                "pity_cap": 120,
+                "hero": None,
+                "exclusive_bond": {
+                    "id": "",
+                    "name_chs": desc_chs,
+                    "name_cht": desc_cht,
+                    "icon_url": "",
+                },
+                "banner": {
+                    "file": banner_file if banner_path.is_file() else "",
+                    "url": banner_url,
+                },
+                "start_time": timeline["start_time"],
+                "end_time": timeline["end_time"],
+                "duration": timeline["duration"],
+                "duration_days": timeline["duration_days"],
+                "display_time": timeline["display_time"],
+            }
+            special_pools.append(entry)
+
+        # 2. 限定组合招募（自选3名团员）
+        elif re.search(r"組合招募|组合招募", line):
             m_name = re.search(r"【(?:招募機率UP|招募概率UP)】\s*([^\n，,]*?(?:組合招募|组合招募)[^\n，,]*)", line)
             raw_name = m_name.group(1).strip() if m_name else "限定组合招募"
             clean_name = re.sub(r"(?:開放|开启|開啟)$", "", raw_name).strip()
@@ -435,7 +505,12 @@ def extract_pools_from_announcement(
             pools.append(pool_entry)
 
     # 2. 特殊限时组合招募池
-    combo_pools = parse_combo_pools(content=content, base_start_time=base_start_time)
+    combo_pools = parse_combo_pools(
+        content=content,
+        base_start_time=base_start_time,
+        heroes_meta=all_heroes,
+        pools_meta=pools_dict,
+    )
     pools.extend(combo_pools)
 
     return pools
@@ -582,7 +657,9 @@ def render_readme_dashboard(pools_data: dict[str, Any]) -> str:
                 banner_md = "*(暂无横幅)*"
 
             # 专属羁绊列
-            if p.get("category") == "combo" or bond.get("name_chs") == "自选3名团员":
+            if p.get("category") == "combo_pu" and bond.get("name_chs"):
+                bond_md = f"— ({bond['name_chs']})"
+            elif p.get("category") == "combo" or bond.get("name_chs") == "自选3名团员":
                 bond_md = "— (自选3名团员)"
             elif bond and bond.get("name_chs") == "自选1名团员":
                 bond_md = "— (自选1名团员)"

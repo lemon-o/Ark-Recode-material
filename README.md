@@ -22,7 +22,8 @@
 | [![Banner](https://cdn.jsdelivr.net/gh/lemon-o/Ark-Recode-material@main/banners/BN_Summon_H135.png)](https://cdn.jsdelivr.net/gh/lemon-o/Ark-Recode-material@main/banners/BN_Summon_H135.png) | **常规招募** | <img src="https://cdn.jsdelivr.net/gh/lemon-o/Ark-Recode-material@main/bonds/A0219.png" width="28" height="28" align="center" /> 「突破的尝试」 | 2026/12/16 - 2026/12/30<br><sub>(持续 2周)</sub> |
 | [![Banner](https://cdn.jsdelivr.net/gh/lemon-o/Ark-Recode-material@main/banners/BN_Summon_H191.png)](https://cdn.jsdelivr.net/gh/lemon-o/Ark-Recode-material@main/banners/BN_Summon_H191.png) | **神秘招募** | — | 2026/12/16 - 2027/01/06<br><sub>(持续 3周)</sub> |
 | [![Banner](https://cdn.jsdelivr.net/gh/lemon-o/Ark-Recode-material@main/banners/BN_Summon_H194.png)](https://cdn.jsdelivr.net/gh/lemon-o/Ark-Recode-material@main/banners/BN_Summon_H194.png) | **限定招募** | <img src="https://cdn.jsdelivr.net/gh/lemon-o/Ark-Recode-material@main/bonds/A0440.png" width="28" height="28" align="center" /> 「圣夜的魔法」 | 2026/12/23 - 2027/01/06<br><sub>(持续 2周)</sub> |
-| [![Banner](https://cdn.jsdelivr.net/gh/lemon-o/Ark-Recode-material@main/banners/BN_Summon_MultiSummonLimit.png)](https://cdn.jsdelivr.net/gh/lemon-o/Ark-Recode-material@main/banners/BN_Summon_MultiSummonLimit.png) | **限定组合招募** | — (自选3名团员) | 2026/12/23 - 2027/01/20<br><sub>(持续 4周)</sub> |
+| [![Banner](https://cdn.jsdelivr.net/gh/lemon-o/Ark-Recode-material@main/banners/BN_Summon_MultiSummonLimit.png)](https://cdn.jsdelivr.net/gh/lemon-o/Ark-Recode-material@main/banners/BN_Summon_MultiSummonLimit.png) | **限定组合招募** | — (自选3名团员) | 2026/12/23 - 2027/01/13<br><sub>(持续 3周)</sub> |
+| [![Banner](https://cdn.jsdelivr.net/gh/lemon-o/Ark-Recode-material@main/banners/BN_Summon_MultiSummonPU.png)](https://cdn.jsdelivr.net/gh/lemon-o/Ark-Recode-material@main/banners/BN_Summon_MultiSummonPU.png) | **强化精选组合招募** | — (精选：奈兰希尔 / 烈酒赤兔芭索萝 / 莉莉娅) | 2026/12/23 - 2027/01/20<br><sub>(持续 4周)</sub> |
 <!-- CURRENT-POOLS:END -->
 
 ## 实现原理

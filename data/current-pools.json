@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23T18:02:29+08:00",
+  "updated_at": "2026-12-23T18:35:27+08:00",
   "announcement_id": "1584867059198595154",
   "activity_name": "聖誕夜夢遊奇境",
   "update_type": "常规停机维护",
@@ -141,7 +141,7 @@
     },
     {
       "pool_id": "ComboSummon_MultiSummonLimit",
-      "name": "強化精選組合招募",
+      "name": "聖誕限定組合招募",
       "type": "限定组合招募",
       "category": "combo",
       "is_debut": false,
@@ -156,6 +156,30 @@
       "banner": {
         "file": "BN_Summon_MultiSummonLimit.png",
         "url": "https://cdn.jsdelivr.net/gh/lemon-o/Ark-Recode-material@main/banners/BN_Summon_MultiSummonLimit.png"
+      },
+      "start_time": "2026-12-23T18:00:00+08:00",
+      "end_time": "2027-01-13T14:00:00+08:00",
+      "duration": "3周",
+      "duration_days": 21,
+      "display_time": "2026/12/23 - 2027/01/13"
+    },
+    {
+      "pool_id": "PUSummonH005H180H601",
+      "name": "強化精選組合招募",
+      "type": "强化精选组合招募",
+      "category": "combo_pu",
+      "is_debut": false,
+      "pity_cap": 120,
+      "hero": null,
+      "exclusive_bond": {
+        "id": "",
+        "name_chs": "精选：奈兰希尔 / 烈酒赤兔芭索萝 / 莉莉娅",
+        "name_cht": "精選：奈蘭希爾 / 烈酒赤兔芭索蘿 / 莉莉婭",
+        "icon_url": ""
+      },
+      "banner": {
+        "file": "BN_Summon_MultiSummonPU.png",
+        "url": "https://cdn.jsdelivr.net/gh/lemon-o/Ark-Recode-material@main/banners/BN_Summon_MultiSummonPU.png"
       },
       "start_time": "2026-12-23T18:00:00+08:00",
       "end_time": "2027-01-20T14:00:00+08:00",
