@@ -1,15 +1,15 @@
 {
-  "updated_at": "2026-12-30T14:39:27+08:00",
-  "announcement_id": "1584867059198595154",
-  "activity_name": "聖誕夜夢遊奇境",
-  "update_type": "常规停机维护",
-  "is_hot_reload": false,
+  "updated_at": "2026-12-30T15:26:33+08:00",
+  "announcement_id": "1587726705072808008",
+  "activity_name": "",
+  "update_type": "不停机/不关机活动更新",
+  "is_hot_reload": true,
   "maintenance": {
-    "window": "12/23 14:00 - 18:00 (UTC+8)",
-    "start_time": "2026-12-23T14:00:00+08:00",
-    "end_time": "2026-12-23T18:00:00+08:00",
-    "start_timestamp": 1798005600.0,
-    "end_timestamp": 1798020000.0
+    "window": "將於12/30 08:00 (UTC+8)",
+    "start_time": "2026-12-30T08:00:00+08:00",
+    "end_time": "2026-12-30T09:00:00+08:00",
+    "start_timestamp": 1798588800.0,
+    "end_timestamp": 1798592400.0
   },
   "active_pools": [
     {
@@ -120,6 +120,72 @@
       "duration": "4周",
       "duration_days": 28,
       "display_time": "2026/12/23 - 2027/01/20"
+    },
+    {
+      "pool_id": "ActivitySummonH602",
+      "type": "限定招募",
+      "category": "pickup",
+      "is_debut": false,
+      "is_limited": true,
+      "pity_cap": 120,
+      "hero": {
+        "id": "H602",
+        "name_chs": "芽路",
+        "name_cht": "芽路",
+        "name_eng": "Mero",
+        "star": 5,
+        "element": "Fire",
+        "job": "Vanguard",
+        "avatar_url": "https://cdn.jsdelivr.net/gh/lemon-o/Ark-Recode-material@main/avatars/H602.png"
+      },
+      "exclusive_bond": {
+        "id": "A0380",
+        "name_chs": "晨间的呵护",
+        "name_cht": "晨間的呵護",
+        "icon_url": "https://cdn.jsdelivr.net/gh/lemon-o/Ark-Recode-material@main/bonds/A0380.png"
+      },
+      "banner": {
+        "file": "BN_Summon_H602.png",
+        "url": "https://cdn.jsdelivr.net/gh/lemon-o/Ark-Recode-material@main/banners/BN_Summon_H602.png"
+      },
+      "start_time": "2026-12-30T09:00:00+08:00",
+      "end_time": "2027-01-13T14:00:00+08:00",
+      "duration": "2周",
+      "duration_days": 14,
+      "display_time": "2026/12/30 - 2027/01/13"
+    },
+    {
+      "pool_id": "ActivitySummonH139",
+      "type": "常规招募",
+      "category": "pickup",
+      "is_debut": false,
+      "is_limited": false,
+      "pity_cap": 120,
+      "hero": {
+        "id": "H139",
+        "name_chs": "蛛美",
+        "name_cht": "蛛美",
+        "name_eng": "Kumome",
+        "star": 5,
+        "element": "Fire",
+        "job": "Warrior",
+        "avatar_url": "https://cdn.jsdelivr.net/gh/lemon-o/Ark-Recode-material@main/avatars/H139.png"
+      },
+      "exclusive_bond": {
+        "id": "A0231",
+        "name_chs": "不义的陷阱",
+        "name_cht": "不義的陷阱",
+        "icon_url": "https://cdn.jsdelivr.net/gh/lemon-o/Ark-Recode-material@main/bonds/A0231.png"
+      },
+      "banner": {
+        "file": "BN_Summon_H139.png",
+        "url": "https://cdn.jsdelivr.net/gh/lemon-o/Ark-Recode-material@main/banners/BN_Summon_H139.png"
+      },
+      "start_time": "2026-12-30T09:00:00+08:00",
+      "end_time": "2027-01-13T14:00:00+08:00",
+      "duration": "2周",
+      "duration_days": 14,
+      "display_time": "2026/12/30 - 2027/01/13"
     }
   ]
 }

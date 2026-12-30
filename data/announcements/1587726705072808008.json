@@ -1,0 +1,45 @@
+{
+  "id": "1587726705072808008",
+  "title": "限定: 芽路/蛛美",
+  "activity_name": "",
+  "source": "discord_env",
+  "is_hot_reload": true,
+  "update_type": "不停机/不关机活动更新",
+  "maintenance": {
+    "window": "將於12/30 08:00 (UTC+8)",
+    "start_time": "2026-12-30T08:00:00+08:00",
+    "end_time": "2026-12-30T09:00:00+08:00",
+    "start_timestamp": 1798588800.0,
+    "end_timestamp": 1798592400.0
+  },
+  "heroes": {
+    "pickup": [
+      {
+        "id": "H602",
+        "name": "芽路",
+        "name_chs": "芽路",
+        "name_cht": "芽路",
+        "name_eng": "Mero",
+        "star": 5,
+        "element": "Fire",
+        "job": "Vanguard",
+        "avatar_url": "https://cdn.jsdelivr.net/gh/lemon-o/Ark-Recode-material@main/avatars/H602.png"
+      },
+      {
+        "id": "H139",
+        "name": "蛛美",
+        "name_chs": "蛛美",
+        "name_cht": "蛛美",
+        "name_eng": "Kumome",
+        "star": 5,
+        "element": "Fire",
+        "job": "Warrior",
+        "avatar_url": "https://cdn.jsdelivr.net/gh/lemon-o/Ark-Recode-material@main/avatars/H139.png"
+      }
+    ],
+    "mystic": [],
+    "rerun": []
+  },
+  "content": "**星隕計畫 Ark Re:Code 更新公告**\n\n團長您好，收到來自星源研究所的通知\n\n《星隕計畫 Ark Re:Code》預計將於12/30 08:00 (UTC+8)進行活動更新，本次維護將不會關閉伺服器，請團長重新開啟遊戲即可體驗最新活動！\n\n預計更新項目如下\n\n新增項目\n【招募機率UP】限定團員「芽路」與羈絆「晨間的呵護」出現機率大幅提高！\n【招募機率UP】團員「蛛美」與羈絆「不義的陷阱」出現機率大幅提高！\n【禮包】迎新紀念禮包\n (01/01 08:00~01/20 13:59 UTC+8)\n【活動】新年紀念免費招募，活動期間每天每日免費招募次數+9次，持續7天\n (01/01 08:00~01/08 07:59 UTC+8)\n\n感謝一直以來的支持，一起用愛²拯救世界！",
+  "updated_at": "2026-12-30T07:26:33+00:00"
+}

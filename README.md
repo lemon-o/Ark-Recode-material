@@ -5,7 +5,7 @@
 <!-- SYNC-STATS:START -->
 <!-- 本块由 sync-avatars 工作流自动更新，请勿手改 -->
 - 素材总数：5216（头像 269 / 头像框 1217 / 技能图标 812 / 功能图标 34 / 道具图标 959 / 装备图标 664 / 套装图标 17 / 赛季框 150 / 卡池横幅 346 / 羁绊小图 270 / 背景图鉴 244 / Spine立绘 232 / 爱情通讯 2）
-- 最近扫描：2026-12-23T18:02:34+08:00（北京时间）
+- 最近扫描：2026-12-30T15:26:39+08:00（北京时间）
 - 清单：`https://cdn.jsdelivr.net/gh/lemon-o/Ark-Recode-material@main/index.json`
 <!-- SYNC-STATS:END -->
 
@@ -13,7 +13,7 @@
 
 <!-- CURRENT-POOLS:START -->
 <!-- 本看板联动官方维护公告与卡池配置自动生成，请勿手动修改 -->
-> **当前招募活动窗口**：`12/23 14:00 - 18:00 (UTC+8)` | **更新类型**：常规停机维护
+> **当前招募活动窗口**：`將於12/30 08:00 (UTC+8)` | **更新类型**：不停机/不关机活动更新
 > **实时接口**：[`data/current-pools.json`](https://cdn.jsdelivr.net/gh/lemon-o/Ark-Recode-material@main/data/current-pools.json)
 
 | 卡池横幅 | 招募类型 | 专属羁绊 | 开放时间 |
@@ -22,6 +22,8 @@
 | [![Banner](banners/BN_Summon_H194.png)](banners/BN_Summon_H194.png) | **限定招募** | <img src="bonds/A0440.png" width="28" height="28" align="center" /> 「圣夜的魔法」 | 2026/12/23 - 2027/01/06<br><sub>(持续 2周)</sub> |
 | [![Banner](banners/BN_Summon_MultiSummonLimit.png)](banners/BN_Summon_MultiSummonLimit.png) | **限定组合招募** | — (自选3名团员) | 2026/12/23 - 2027/01/13<br><sub>(持续 3周)</sub> |
 | [![Banner](banners/BN_Summon_MultiSummonPU.png)](banners/BN_Summon_MultiSummonPU.png) | **强化精选组合招募** | — (精选：奈兰希尔 / 烈酒赤兔芭索萝 / 莉莉娅) | 2026/12/23 - 2027/01/20<br><sub>(持续 4周)</sub> |
+| [![Banner](banners/BN_Summon_H602.png)](banners/BN_Summon_H602.png) | **限定招募** | <img src="bonds/A0380.png" width="28" height="28" align="center" /> 「晨间的呵护」 | 2026/12/30 - 2027/01/13<br><sub>(持续 2周)</sub> |
+| [![Banner](banners/BN_Summon_H139.png)](banners/BN_Summon_H139.png) | **常规招募** | <img src="bonds/A0231.png" width="28" height="28" align="center" /> 「不义的陷阱」 | 2026/12/30 - 2027/01/13<br><sub>(持续 2周)</sub> |
 <!-- CURRENT-POOLS:END -->
 
 ## 实现原理
