@@ -220,8 +220,8 @@ async function checkAndDispatch(env, ctx, origin, force = false) {
       };
     }
 
-    // 1. 查询 Discord 频道最新消息
-    const discordUrl = `https://discord.com/api/v10/channels/${channelId}/messages?limit=5`;
+    // 1. 查询 Discord 频道最新消息（取最近 20 条，避免聊天刷屏把官方公告顶出窗口）
+    const discordUrl = `https://discord.com/api/v10/channels/${channelId}/messages?limit=20`;
     const discordResp = await fetch(discordUrl, {
       headers: {
         Authorization: `Bot ${botToken}`,

@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23T18:35:27+08:00",
+  "updated_at": "2026-12-30T14:39:27+08:00",
   "announcement_id": "1584867059198595154",
   "activity_name": "聖誕夜夢遊奇境",
   "update_type": "常规停机维护",
@@ -12,72 +12,6 @@
     "end_timestamp": 1798020000.0
   },
   "active_pools": [
-    {
-      "pool_id": "ActivitySummonH173",
-      "type": "限定招募",
-      "category": "pickup",
-      "is_debut": false,
-      "is_limited": true,
-      "pity_cap": 120,
-      "hero": {
-        "id": "H173",
-        "name_chs": "时界巡者Aoi",
-        "name_cht": "時界巡者Aoi",
-        "name_eng": "Chrono Agent Aoi",
-        "star": 5,
-        "element": "Ice",
-        "job": "Warrior",
-        "avatar_url": "https://cdn.jsdelivr.net/gh/lemon-o/Ark-Recode-material@main/avatars/H173.png"
-      },
-      "exclusive_bond": {
-        "id": "A0335",
-        "name_chs": "逆转的撩拨",
-        "name_cht": "逆轉的撩撥",
-        "icon_url": "https://cdn.jsdelivr.net/gh/lemon-o/Ark-Recode-material@main/bonds/A0335.png"
-      },
-      "banner": {
-        "file": "BN_Summon_H173.png",
-        "url": "https://cdn.jsdelivr.net/gh/lemon-o/Ark-Recode-material@main/banners/BN_Summon_H173.png"
-      },
-      "start_time": "2026-12-16T09:00:00+08:00",
-      "end_time": "2026-12-30T14:00:00+08:00",
-      "duration": "2周",
-      "duration_days": 14,
-      "display_time": "2026/12/16 - 2026/12/30"
-    },
-    {
-      "pool_id": "ActivitySummonH135",
-      "type": "常规招募",
-      "category": "pickup",
-      "is_debut": false,
-      "is_limited": false,
-      "pity_cap": 120,
-      "hero": {
-        "id": "H135",
-        "name_chs": "巴尔托丝",
-        "name_cht": "巴爾托絲",
-        "name_eng": "Bartoz",
-        "star": 5,
-        "element": "Earth",
-        "job": "Sniper",
-        "avatar_url": "https://cdn.jsdelivr.net/gh/lemon-o/Ark-Recode-material@main/avatars/H135.png"
-      },
-      "exclusive_bond": {
-        "id": "A0219",
-        "name_chs": "突破的尝试",
-        "name_cht": "突破的嘗試",
-        "icon_url": "https://cdn.jsdelivr.net/gh/lemon-o/Ark-Recode-material@main/bonds/A0219.png"
-      },
-      "banner": {
-        "file": "BN_Summon_H135.png",
-        "url": "https://cdn.jsdelivr.net/gh/lemon-o/Ark-Recode-material@main/banners/BN_Summon_H135.png"
-      },
-      "start_time": "2026-12-16T09:00:00+08:00",
-      "end_time": "2026-12-30T14:00:00+08:00",
-      "duration": "2周",
-      "duration_days": 14,
-      "display_time": "2026/12/16 - 2026/12/30"
-    },
     {
       "pool_id": "MysticSummonH191",
       "type": "神秘招募",

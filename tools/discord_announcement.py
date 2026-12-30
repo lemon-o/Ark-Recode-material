@@ -39,6 +39,16 @@ GAME_TZ = timezone(timedelta(hours=8))
 DEFAULT_DISCORD_CHANNEL_ID = os.environ.get("DISCORD_CHANNEL_ID", "1119147451576754232")
 
 
+def _resolve_year(year_str: str | None, target_month: int, now_dt: datetime) -> int:
+    if year_str:
+        return int(year_str)
+    if now_dt.month == 12 and target_month == 1:
+        return now_dt.year + 1
+    if now_dt.month == 1 and target_month == 12:
+        return now_dt.year - 1
+    return now_dt.year
+
+
 def parse_maintenance_time(text: str, default_year: int | None = None) -> dict[str, Any] | None:
     """从公告文本提取维护时间窗口。
 
@@ -48,8 +58,9 @@ def parse_maintenance_time(text: str, default_year: int | None = None) -> dict[s
     """
     if not text:
         return None
-    if default_year is None:
-        default_year = datetime.now(GAME_TZ).year
+    now_dt = datetime.now(GAME_TZ)
+    if default_year is not None:
+        now_dt = now_dt.replace(year=default_year)
 
     # 格式 1：时间范围
     match_range = re.search(
@@ -59,8 +70,8 @@ def parse_maintenance_time(text: str, default_year: int | None = None) -> dict[s
         re.IGNORECASE,
     )
     if match_range:
-        year = int(match_range.group(1)) if match_range.group(1) else default_year
         month = int(match_range.group(2))
+        year = _resolve_year(match_range.group(1), month, now_dt)
         day = int(match_range.group(3))
         start_h, start_m = int(match_range.group(4)), int(match_range.group(5))
         end_h, end_m = int(match_range.group(6)), int(match_range.group(7))
@@ -88,8 +99,8 @@ def parse_maintenance_time(text: str, default_year: int | None = None) -> dict[s
         re.IGNORECASE,
     )
     if match_single:
-        year = int(match_single.group(1)) if match_single.group(1) else default_year
         month = int(match_single.group(2))
+        year = _resolve_year(match_single.group(1), month, now_dt)
         day = int(match_single.group(3))
         start_h, start_m = int(match_single.group(4)), int(match_single.group(5))
         try:

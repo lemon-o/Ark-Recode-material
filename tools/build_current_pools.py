@@ -650,8 +650,13 @@ def render_readme_dashboard(pools_data: dict[str, Any]) -> str:
             bond = p.get("exclusive_bond") or {}
             banner = p.get("banner", {})
 
-            # 横幅列
-            if banner.get("url"):
+            # 横幅列：README 位于仓库根目录，直接使用仓库相对路径由 GitHub 原生渲染，
+            # 避免经由 GitHub Camo 代理回源 jsDelivr 时因超时或负缓存导致裂图
+            banner_file = banner.get("file") or ""
+            if banner_file:
+                rel_banner = f"banners/{banner_file}"
+                banner_md = f"[![Banner]({rel_banner})]({rel_banner})"
+            elif banner.get("url"):
                 banner_md = f"[![Banner]({banner['url']})]({banner['url']})"
             else:
                 banner_md = "*(暂无横幅)*"
@@ -665,7 +670,8 @@ def render_readme_dashboard(pools_data: dict[str, Any]) -> str:
                 bond_md = "— (自选1名团员)"
             elif bond and bond.get("name_chs"):
                 bond_name = bond.get("name_chs")
-                bond_icon = bond.get("icon_url")
+                bond_id = bond.get("id") or ""
+                bond_icon = f"bonds/{bond_id}.png" if bond_id else (bond.get("icon_url") or "")
                 if bond_icon:
                     bond_md = f'<img src="{bond_icon}" width="28" height="28" align="center" /> 「{bond_name}」'
                 else:

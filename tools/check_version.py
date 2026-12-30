@@ -85,6 +85,17 @@ def _read_config() -> dict[str, str]:
     return found
 
 
+def _resolve_year(year_str: str | None, target_month: int, default_year: int) -> int:
+    if year_str:
+        return int(year_str)
+    cur_month = datetime.now(GAME_TZ).month
+    if cur_month == 12 and target_month == 1:
+        return default_year + 1
+    if cur_month == 1 and target_month == 12:
+        return default_year - 1
+    return default_year
+
+
 def parse_maintenance_time(text: str, default_year: int) -> dict[str, str | float] | None:
     content = text or ""
     match = re.search(
@@ -94,8 +105,8 @@ def parse_maintenance_time(text: str, default_year: int) -> dict[str, str | floa
         re.IGNORECASE,
     )
     if match:
-        year = int(match.group(1)) if match.group(1) else default_year
         month = int(match.group(2))
+        year = _resolve_year(match.group(1), month, default_year)
         day = int(match.group(3))
         start_h, start_m = int(match.group(4)), int(match.group(5))
         end_h, end_m = int(match.group(6)), int(match.group(7))
@@ -122,8 +133,8 @@ def parse_maintenance_time(text: str, default_year: int) -> dict[str, str | floa
         re.IGNORECASE,
     )
     if single_match:
-        year = int(single_match.group(1)) if single_match.group(1) else default_year
         month = int(single_match.group(2))
+        year = _resolve_year(single_match.group(1), month, default_year)
         day = int(single_match.group(3))
         hour, minute = int(single_match.group(4)), int(single_match.group(5))
         try:
