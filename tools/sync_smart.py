@@ -73,8 +73,8 @@ def _detect_announcement_activity() -> dict[str, Any] | None:
             if m:
                 act_name = m.group(1).strip()
 
-        has_shop = bool(re.search(r"活動商店|活动商店|活動代幣|活动代币|商店兌換", content))
-        has_theme_act = bool(act_name or re.search(r"【(?:主題活動|限定活動|活動|活动)】", content))
+        has_shop = bool(re.search(r"活動商店|活动商店|活動代幣|活动代币|商店兌換|活動關卡|活动关卡", content))
+        has_theme_act = bool(act_name or re.search(r"【(?:主題活動|限定活動|主题活动|限定活动)】", content))
 
         if has_theme_act or has_shop:
             return {
@@ -142,14 +142,24 @@ def classify_announcement_heroes(hero_ids: list[str]) -> tuple[list[str], list[s
             if hid_upper in rerun_set:
                 rerun_heroes.append(hid_upper)
             elif hid_upper in pickup_set:
-                # 查看正文中该角色所在行是否标注复刻
+                # 查看正文中该角色所在行是否明确标注复刻或全新首发
                 is_explicit_rerun = False
+                is_explicit_debut = False
                 for line in content.splitlines():
                     if hid_upper in line or (heroes_sec.get("pickup") and any(h.get("name") in line for h in heroes_sec["pickup"] if h.get("id") == hid_upper)):
                         if re.search(r"復刻|复刻", line):
                             is_explicit_rerun = True
                             break
+                        if re.search(r"全新|首發|首发|首度|初登場|初次登場", line):
+                            is_explicit_debut = True
+                            break
+                has_banner = (ROOT / "banners" / f"BN_Summon_{hid_upper}.png").is_file()
                 if is_explicit_rerun:
+                    rerun_heroes.append(hid_upper)
+                elif is_explicit_debut or hid_upper in unreleased_set or hid_upper in known_debuts:
+                    debut_heroes.append(hid_upper)
+                elif is_hero_already_in_repo(hid_upper) and has_banner:
+                    # 角色头像、Spine 立绘与卡池横幅均已在仓库完整收录，且未标注全新首发 -> 判定为复刻
                     rerun_heroes.append(hid_upper)
                 else:
                     debut_heroes.append(hid_upper)
