@@ -449,17 +449,46 @@ async function checkAndDispatch(env, ctx, origin, force = false) {
           announcement_id: targetMsg.id,
         };
       } else {
-        const cleanupResult = await checkExpiredPoolsAndDispatch(env, githubRepo, githubToken, nowUtc, beijingNowStr);
-        if (cleanupResult) return cleanupResult;
+        // 处于维护结束窗口之后、当晚 23:55 之前：
+        // 若该公告尚未同步过（例如官方漏发、开服后才手动转发/补发进频道），立即补发一次 end_time 同步
+        let isAlreadySynced = dispatchedSlots.has(`${targetMsg.id}_end_time`);
+        if (!isAlreadySynced && env.ANNOUNCEMENT_KV) {
+          try {
+            const val = await env.ANNOUNCEMENT_KV.get(`${targetMsg.id}_end_time`);
+            if (val) isAlreadySynced = true;
+          } catch (e) {}
+        }
+        if (!isAlreadySynced) {
+          try {
+            const annResp = await fetch(
+              `https://raw.githubusercontent.com/${githubRepo}/main/data/announcement.json?t=${Date.now()}`,
+              { headers: { Authorization: `Bearer ${githubToken}` } }
+            );
+            if (annResp.ok) {
+              const annData = await annResp.json();
+              if (String(annData.id) === String(targetMsg.id)) {
+                isAlreadySynced = true;
+              }
+            }
+          } catch (e) {}
+        }
 
-        return {
-          status: "waiting_fallback",
-          message: "开服校对阶段已过，当前等待当晚 23:55 全量兜底抓取",
-          update_type: schedule.updateType,
-          current_time_beijing: beijingNowStr,
-          next_trigger_beijing: schedule.beijingNightStr,
-          announcement_id: targetMsg.id,
-        };
+        if (!isAlreadySynced) {
+          activeSlot = "end_time";
+          slotReason = `检测到开服后补发的新公告 #${targetMsg.id} (已过 ${schedule.beijingEndStr})，立即补发同步`;
+        } else {
+          const cleanupResult = await checkExpiredPoolsAndDispatch(env, githubRepo, githubToken, nowUtc, beijingNowStr);
+          if (cleanupResult) return cleanupResult;
+
+          return {
+            status: "waiting_fallback",
+            message: "开服校对阶段已过，当前等待当晚 23:55 全量兜底抓取",
+            update_type: schedule.updateType,
+            current_time_beijing: beijingNowStr,
+            next_trigger_beijing: schedule.beijingNightStr,
+            announcement_id: targetMsg.id,
+          };
+        }
       }
     }
 
