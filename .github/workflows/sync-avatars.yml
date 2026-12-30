@@ -1,10 +1,6 @@
 name: Sync Assets
 
 on:
-  schedule:
-    # 错峰定时巡检（北京时间 08:18、14:18、18:18、20:18，避开整点高峰）
-    # 负责兜底探测游戏热更/新公告，并自动清理已到期的招募卡池、刷新 README 与 current-pools.json
-    - cron: "18 0,6,10,12 * * *"
   workflow_dispatch:
     inputs:
       force:
@@ -12,11 +8,12 @@ on:
         type: boolean
         default: false
       slot:
-        description: "抓取模式 (maint_mid_2h: 维护开始后2小时定向抓取; end_time: 维护结束开服核验; night_fallback: 夜间增量兜底; notice_sync: 仅同步公告; auto: 自动推断)"
+        description: "抓取模式 (maint_mid_2h: 维护开始后2小时定向抓取; end_time: 维护结束开服核验; night_fallback: 夜间增量兜底; notice_sync: 仅同步公告; pool_cleanup: 仅清理过期卡池; auto: 自动推断)"
         type: choice
         options:
           - auto
           - notice_sync
+          - pool_cleanup
           - maint_mid_2h
           - end_time
           - night_fallback
@@ -56,8 +53,25 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install "httpx==0.28.1"
 
+      - name: 清理已到期招募卡池 (由 Worker 按卡池截止时间精准触发)
+        if: ${{ !inputs.dry_run && (github.event.client_payload.slot == 'pool_cleanup' || inputs.slot == 'pool_cleanup') }}
+        run: |
+          python tools/build_current_pools.py --update-readme
+          python tools/update_readme.py
+          if [ -n "$(git status --porcelain data/current-pools.json README.md)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/current-pools.json README.md
+            STAMP="$(TZ=Asia/Shanghai date '+%Y-%m-%d %H:%M')"
+            git commit -m "chore(看板): 清理已到期招募卡池（${STAMP}）[skip ci]"
+            git pull --rebase origin main || true
+            git push
+            python tools/purge_cdn.py --commit HEAD || true
+          fi
+
       - name: 检查游戏 Catalog 版本变动
         id: check
+        if: ${{ github.event.client_payload.slot != 'pool_cleanup' && inputs.slot != 'pool_cleanup' }}
         env:
           DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
           DISCORD_USER_TOKEN: ${{ secrets.DISCORD_USER_TOKEN }}
@@ -86,13 +100,13 @@ jobs:
             python tools/purge_cdn.py --commit HEAD || true
           fi
 
-      - name: 安装完整提取依赖 (仅版本有变动或强制运行，且非仅同步公告模式)
-        if: ${{ (steps.check.outputs.changed == 'true' || inputs.force) && github.event.client_payload.slot != 'notice_sync' && inputs.slot != 'notice_sync' }}
+      - name: 安装完整提取依赖 (仅版本有变动或强制运行，且非仅同步公告/清理卡池模式)
+        if: ${{ (steps.check.outputs.changed == 'true' || inputs.force) && github.event.client_payload.slot != 'notice_sync' && inputs.slot != 'notice_sync' && github.event.client_payload.slot != 'pool_cleanup' && inputs.slot != 'pool_cleanup' }}
         run: |
           python -m pip install UnityPy
 
       - name: 校验头像 ID 重映射表可读
-        if: ${{ (steps.check.outputs.changed == 'true' || inputs.force) && github.event.client_payload.slot != 'notice_sync' && inputs.slot != 'notice_sync' }}
+        if: ${{ (steps.check.outputs.changed == 'true' || inputs.force) && github.event.client_payload.slot != 'notice_sync' && inputs.slot != 'notice_sync' && github.event.client_payload.slot != 'pool_cleanup' && inputs.slot != 'pool_cleanup' }}
         run: |
           python - <<'PY'
           import ast, pathlib, sys
@@ -119,7 +133,7 @@ jobs:
           PY
 
       - name: 智能调度提取最新素材与元数据
-        if: ${{ (steps.check.outputs.changed == 'true' || inputs.force) && github.event.client_payload.slot != 'notice_sync' && inputs.slot != 'notice_sync' }}
+        if: ${{ (steps.check.outputs.changed == 'true' || inputs.force) && github.event.client_payload.slot != 'notice_sync' && inputs.slot != 'notice_sync' && github.event.client_payload.slot != 'pool_cleanup' && inputs.slot != 'pool_cleanup' }}
         env:
           DISPATCH_SLOT: ${{ github.event.client_payload.slot || inputs.slot || 'auto' }}
         run: |
@@ -135,7 +149,7 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: 生成清单并提交
-        if: ${{ !inputs.dry_run && (steps.check.outputs.changed == 'true' || inputs.force) && github.event.client_payload.slot != 'notice_sync' && inputs.slot != 'notice_sync' }}
+        if: ${{ !inputs.dry_run && (steps.check.outputs.changed == 'true' || inputs.force) && github.event.client_payload.slot != 'notice_sync' && inputs.slot != 'notice_sync' && github.event.client_payload.slot != 'pool_cleanup' && inputs.slot != 'pool_cleanup' }}
         env:
           DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
           DISCORD_USER_TOKEN: ${{ secrets.DISCORD_USER_TOKEN }}
@@ -162,24 +176,21 @@ jobs:
           git push
           python tools/purge_cdn.py --commit HEAD || true
 
-      # 版本没变也要定时刷新卡池看板（自动剔除已到期卡池）与 README 的「最近扫描」时间，
-      # 避免无新素材更新的日子里过期卡池滞留或最近扫描时间冻住。
-      - name: 刷新卡池看板与最近扫描时间
-        if: ${{ !inputs.dry_run && !inputs.force && steps.check.outputs.changed != 'true' && !(steps.check.outputs.notice_updated == 'true' && (github.event.client_payload.slot == 'notice_sync' || inputs.slot == 'notice_sync')) }}
+      # 手动触发但无素材变动时，顺手刷新一次卡池看板与最近扫描时间
+      - name: 探活心跳：刷新最近扫描时间
+        if: ${{ !inputs.dry_run && !inputs.force && github.event_name != 'repository_dispatch' && steps.check.outputs.changed != 'true' && inputs.slot != 'pool_cleanup' }}
         run: |
           python tools/build_current_pools.py --update-readme
-          if [ "${{ github.event_name }}" != "repository_dispatch" ]; then
-            python tools/update_readme.py
-          fi
+          python tools/update_readme.py
           if [ -z "$(git status --porcelain data/current-pools.json README.md)" ]; then
-            echo "卡池看板与 README 无变化，无需提交。" >> "$GITHUB_STEP_SUMMARY"
+            echo "README 与卡池看板无变化，无需提交。" >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/current-pools.json README.md
           STAMP="$(TZ=Asia/Shanghai date '+%Y-%m-%d %H:%M')"
-          git commit -m "chore(看板): 定时刷新卡池状态与扫描时间（${STAMP}）[skip ci]"
+          git commit -m "chore(扫描): 刷新卡池状态与最近扫描时间（${STAMP}）[skip ci]"
           git pull --rebase origin main || true
           git push
           python tools/purge_cdn.py --commit HEAD || true

@@ -204,6 +204,94 @@ function parseMaintenanceSchedule(text) {
 }
 
 /**
+ * 检查 data/current-pools.json 中是否有已到期的招募卡池；
+ * 若存在到期卡池，精准派发轻量 pool_cleanup 指令给 GitHub Actions 清理，无需 GitHub 定时巡检。
+ */
+async function checkExpiredPoolsAndDispatch(env, githubRepo, githubToken, nowUtc, beijingNowStr) {
+  try {
+    const poolsResp = await fetch(
+      `https://raw.githubusercontent.com/${githubRepo}/main/data/current-pools.json?t=${nowUtc}`,
+      { headers: { Authorization: `Bearer ${githubToken}` } }
+    );
+    if (!poolsResp.ok) return null;
+
+    const poolsData = await poolsResp.json();
+    const activePools = Array.isArray(poolsData.active_pools) ? poolsData.active_pools : [];
+    const expiredIds = [];
+
+    for (const p of activePools) {
+      if (!p || !p.end_time) continue;
+      const endTs = Date.parse(p.end_time);
+      if (!Number.isNaN(endTs) && nowUtc >= endTs) {
+        expiredIds.push(String(p.pool_id || "unknown"));
+      }
+    }
+
+    if (expiredIds.length === 0) return null;
+
+    expiredIds.sort();
+    const slotKey = `pool_cleanup_${expiredIds.join("_")}`;
+    const lastDispatchedAt = lastDispatchTimestamps.get(slotKey) || 0;
+    // 10 分钟内防抖，等待 Actions 完成提交与 CDN 生效
+    if (nowUtc - lastDispatchedAt < 10 * 60 * 1000) {
+      return null;
+    }
+
+    if (env.ANNOUNCEMENT_KV) {
+      try {
+        const val = await env.ANNOUNCEMENT_KV.get(slotKey);
+        if (val) return null;
+      } catch (e) {}
+    }
+
+    const dispatchResp = await fetch(`https://api.github.com/repos/${githubRepo}/dispatches`, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${githubToken}`,
+        Accept: "application/vnd.github.v3+json",
+        "User-Agent": "ArkRecodeSync/1.0",
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        event_type: "discord_announcement",
+        client_payload: {
+          slot: "pool_cleanup",
+          slot_key: slotKey,
+          expired_pools: expiredIds,
+        },
+      }),
+    });
+
+    if (!dispatchResp.ok) {
+      const errText = await dispatchResp.text();
+      return {
+        status: "error",
+        message: `过期卡池清理触发失败: HTTP ${dispatchResp.status} - ${errText}`,
+        expired_pools: expiredIds,
+      };
+    }
+
+    lastDispatchTimestamps.set(slotKey, nowUtc);
+    if (env.ANNOUNCEMENT_KV) {
+      try {
+        await env.ANNOUNCEMENT_KV.put(slotKey, "dispatched", { expirationTtl: 3600 });
+      } catch (e) {}
+    }
+
+    return {
+      status: "dispatched",
+      slot: "pool_cleanup",
+      reason: `检测到 ${expiredIds.length} 个已到期卡池 (${expiredIds.join(", ")})，精准唤醒 GitHub Actions 清理`,
+      message: `[OK] 已唤醒 GitHub Actions 清理过期卡池 (${expiredIds.join(", ")})`,
+      current_time_beijing: beijingNowStr,
+      expired_pools: expiredIds,
+    };
+  } catch (e) {
+    return null;
+  }
+}
+
+/**
  * 核心调度：读取 Discord 公告、解析时间、定点准时触发
  */
 async function checkAndDispatch(env, ctx, origin, force = false) {
@@ -331,6 +419,9 @@ async function checkAndDispatch(env, ctx, origin, force = false) {
           activeSlot = "notice_sync";
           slotReason = `发现最新维护公告 #${targetMsg.id}，即时同步公告元数据与看板供下游消费`;
         } else {
+          const cleanupResult = await checkExpiredPoolsAndDispatch(env, githubRepo, githubToken, nowUtc, beijingNowStr);
+          if (cleanupResult) return cleanupResult;
+
           const diffMinutes = Math.round((windowMidStart - nowUtc) / (60 * 1000));
           return {
             status: "waiting",
@@ -346,6 +437,9 @@ async function checkAndDispatch(env, ctx, origin, force = false) {
           };
         }
       } else if (nowUtc > windowNightEnd) {
+        const cleanupResult = await checkExpiredPoolsAndDispatch(env, githubRepo, githubToken, nowUtc, beijingNowStr);
+        if (cleanupResult) return cleanupResult;
+
         return {
           status: "expired",
           message: "该维护公告已过期（已超过当晚 12 点兜底时间），跳过",
@@ -355,6 +449,9 @@ async function checkAndDispatch(env, ctx, origin, force = false) {
           announcement_id: targetMsg.id,
         };
       } else {
+        const cleanupResult = await checkExpiredPoolsAndDispatch(env, githubRepo, githubToken, nowUtc, beijingNowStr);
+        if (cleanupResult) return cleanupResult;
+
         return {
           status: "waiting_fallback",
           message: "开服校对阶段已过，当前等待当晚 23:55 全量兜底抓取",
